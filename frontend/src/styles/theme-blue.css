@@ -1,0 +1,15 @@
+/* Blue Theme */
+[data-theme="blue"] {
+  --color-primary: #409EFF;
+  --color-primary-dim: #3a8ee6;
+  --color-crt-glow: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  --color-crt-glow-soft: color-mix(in srgb, var(--color-primary) 28%, transparent);
+
+  --el-color-primary: #409EFF;
+  --el-color-primary-light-3: #66b1ff;
+  --el-color-primary-light-5: #86c3ff;
+  --el-color-primary-light-7: #a6d5ff;
+  --el-color-primary-light-8: #b9dfff;
+  --el-color-primary-light-9: #d9ecff;
+  --el-color-primary-dark-2: #3a8ee6;
+}

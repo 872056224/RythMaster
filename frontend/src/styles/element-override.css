@@ -1,0 +1,246 @@
+/* ─── Element Plus Dark Theme Override ─── */
+
+/* Override primary color */
+:root {
+  --el-color-primary: var(--color-primary, #6feee1);
+  --el-color-primary-light-3: color-mix(in srgb, var(--color-primary) 80%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--color-primary) 65%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--color-primary) 50%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--color-primary) 40%, white);
+  --el-color-primary-light-9: color-mix(in srgb, var(--color-primary) 25%, white);
+  --el-color-primary-dark-2: var(--color-primary-dim, #5adace);
+  --el-color-error: var(--color-error, #ffb4ab);
+  --el-color-info: var(--color-outline, #869491);
+  --el-color-success: var(--color-primary-dim, #5adace);
+  --el-color-warning: #e6a23c;
+  --el-border-radius-base: 2px;
+  --el-border-radius-small: 2px;
+  --el-border-radius-round: 20px;
+}
+
+/* Background overrides */
+.el-dialog,
+.el-message-box,
+.el-popper.is-dark,
+.el-dropdown-menu {
+  background-color: var(--color-surface-container-high) !important;
+  border: 1px solid var(--color-outline-variant) !important;
+  box-shadow: 0 0 24px rgba(0,0,0,0.5);
+}
+
+/* Input overrides */
+.el-input__wrapper {
+  background-color: var(--color-surface-container-lowest) !important;
+  border-color: var(--color-outline-variant) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+  font-family: var(--font-body);
+}
+
+.el-input__wrapper:hover {
+  border-color: var(--color-outline) !important;
+}
+
+.el-input__wrapper.is-focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 8px var(--color-crt-glow-soft) !important;
+}
+
+.el-input__inner {
+  color: var(--color-on-surface) !important;
+  font-family: var(--font-body);
+}
+
+.el-input__inner::placeholder {
+  color: var(--color-outline) !important;
+}
+
+/* Button overrides */
+.el-button {
+  font-family: var(--font-headline);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px !important;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.el-button--primary {
+  --el-button-bg-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  --el-button-border-color: var(--color-primary);
+  --el-button-text-color: var(--color-primary);
+  --el-button-hover-bg-color: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  --el-button-hover-border-color: var(--color-primary);
+  --el-button-hover-text-color: var(--color-primary);
+  --el-button-active-bg-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --el-button-active-border-color: var(--color-primary-dim);
+  --el-button-active-text-color: var(--color-primary-dim);
+}
+
+.el-button--default {
+  --el-button-bg-color: transparent;
+  --el-button-border-color: var(--color-outline-variant);
+  --el-button-text-color: var(--color-on-surface);
+  --el-button-hover-bg-color: color-mix(in srgb, var(--color-surface-container-high) 55%, transparent);
+  --el-button-hover-border-color: var(--color-outline);
+  --el-button-hover-text-color: var(--color-on-surface);
+}
+
+/* Form overrides */
+.el-form-item__label {
+  font-family: var(--font-headline) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--color-on-surface) !important;
+}
+
+/* Table overrides */
+.el-table {
+  --el-table-bg-color: transparent !important;
+  --el-table-tr-bg-color: transparent !important;
+  --el-table-header-bg-color: var(--color-surface-container) !important;
+  --el-table-border-color: var(--color-outline-variant);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--color-surface-container-high) 55%, transparent) !important;
+  --el-table-text-color: var(--color-on-surface) !important;
+  --el-table-header-text-color: var(--color-outline) !important;
+  background-color: transparent !important;
+  font-family: var(--font-body);
+}
+
+.el-table th.el-table__cell {
+  font-family: var(--font-headline);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container);
+}
+
+.el-table td.el-table__cell {
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.el-table .el-table__inner-wrapper::before {
+  display: none;
+}
+
+/* Pagination overrides */
+.el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-text-color: var(--color-on-surface);
+  --el-pagination-button-bg-color: var(--color-surface-container-low);
+  --el-pagination-button-color: var(--color-on-surface);
+  --el-pagination-button-disabled-bg-color: var(--color-surface-container-lowest);
+  --el-pagination-button-disabled-color: var(--color-outline-variant);
+  --el-pagination-hover-color: var(--color-primary);
+  font-family: var(--font-body);
+}
+
+.el-pagination button {
+  border: 1px solid var(--color-outline-variant) !important;
+  border-radius: 2px !important;
+}
+
+.el-pagination .btn-next,
+.el-pagination .btn-prev {
+  background-color: transparent !important;
+  color: var(--color-on-surface) !important;
+}
+
+.el-pager li {
+  border: 1px solid var(--color-outline-variant) !important;
+  border-radius: 2px !important;
+  background-color: transparent !important;
+  color: var(--color-on-surface) !important;
+}
+
+.el-pager li.is-active {
+  background-color: color-mix(in srgb, var(--color-primary) 18%, transparent) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+/* Date picker overrides */
+.el-picker-panel {
+  background-color: var(--color-surface-container-high) !important;
+  border: 1px solid var(--color-outline-variant) !important;
+}
+
+.el-date-picker__header-label {
+  color: var(--color-on-surface) !important;
+}
+
+.el-date-table td.available:hover {
+  color: var(--color-primary);
+}
+
+.el-date-table td.today span {
+  color: var(--color-primary);
+}
+
+.el-date-table td.current:not(.disabled) span {
+  background-color: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+}
+
+/* Message box overrides */
+.el-message {
+  background-color: var(--color-surface-container-high) !important;
+  border: 1px solid var(--color-outline-variant) !important;
+  border-radius: 2px !important;
+}
+
+.el-message--success {
+  border-color: var(--color-primary) !important;
+}
+
+.el-message--error {
+  border-color: var(--color-error) !important;
+}
+
+/* Select overrides */
+.el-select-dropdown {
+  background-color: var(--color-surface-container-high) !important;
+  border: 1px solid var(--color-outline-variant) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--color-on-surface) !important;
+}
+
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+  background-color: color-mix(in srgb, var(--color-surface-container-high) 55%, transparent) !important;
+}
+
+/* Popover */
+.el-popover {
+  background-color: var(--color-surface-container-high) !important;
+  border: 1px solid var(--color-outline-variant) !important;
+  color: var(--color-on-surface) !important;
+}
+
+/* Link overrides */
+.el-link {
+  font-family: var(--font-headline);
+  letter-spacing: 0.08em;
+}
+
+.el-link.el-link--primary {
+  --el-link-text-color: var(--color-primary);
+}
+
+/* Tag overrides */
+.el-tag {
+  font-family: var(--font-headline);
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+
+/* Loading mask */
+.el-loading-mask {
+  background-color: rgba(19, 19, 20, 0.8);
+}

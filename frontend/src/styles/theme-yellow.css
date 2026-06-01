@@ -1,0 +1,15 @@
+/* Yellow Theme */
+[data-theme="yellow"] {
+  --color-primary: #E6A23C;
+  --color-primary-dim: #cf9236;
+  --color-crt-glow: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  --color-crt-glow-soft: color-mix(in srgb, var(--color-primary) 28%, transparent);
+
+  --el-color-primary: #E6A23C;
+  --el-color-primary-light-3: #ebb563;
+  --el-color-primary-light-5: #f0c78a;
+  --el-color-primary-light-7: #f5dab1;
+  --el-color-primary-light-8: #f7e2c5;
+  --el-color-primary-light-9: #faf1e2;
+  --el-color-primary-dark-2: #cf9236;
+}

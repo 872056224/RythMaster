@@ -1,0 +1,6 @@
+export { default as Player } from './Player.vue'
+export { default as Playlist } from './Playlist.vue'
+export { default as ClockPanel } from './ClockPanel.vue'
+export { default as AgentChat } from './AgentChat.vue'
+export { default as DanmakuOverlay } from './DanmakuOverlay.vue'
+export { default as StatusBar } from './StatusBar.vue'

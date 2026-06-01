@@ -1,0 +1,38 @@
+/* Light Theme: Mint (Fresh Botanical) */
+[data-theme="mint"] {
+  /* Surface & containers */
+  --color-surface: #f5f9f7;
+  --color-on-surface: #1e352f;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #e8f2ed;
+  --color-surface-container: #d0e5db;
+  --color-surface-container-high: #b9d8c9;
+  --color-surface-container-highest: #a2cbb7;
+
+  /* Brand */
+  --color-primary: #179c7c;
+  --color-primary-dim: #148a6d;
+  --color-secondary: #4a6d62;
+  --color-on-primary: #ffffff;
+
+  /* Borders & outlines */
+  --color-outline: #6e9484;
+  --color-outline-variant: #c8e6d8;
+
+  /* Semantic */
+  --color-error: #c01c28;
+  --color-on-error: #ffffff;
+
+  /* CRT glow — subtle for light mode */
+  --color-crt-glow: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  --color-crt-glow-soft: color-mix(in srgb, var(--color-primary) 8%, transparent);
+
+  /* Element Plus overrides */
+  --el-color-primary: #179c7c;
+  --el-color-primary-light-3: #46b89a;
+  --el-color-primary-light-5: #72ceb5;
+  --el-color-primary-light-7: #9fe1d0;
+  --el-color-primary-light-8: #baeade;
+  --el-color-primary-light-9: #dff6ef;
+  --el-color-primary-dark-2: #148a6d;
+}

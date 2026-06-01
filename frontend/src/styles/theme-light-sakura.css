@@ -1,0 +1,38 @@
+/* Light Theme: Sakura (Cherry Blossom Pink) */
+[data-theme="sakura"] {
+  /* Surface & containers */
+  --color-surface: #faf5f7;
+  --color-on-surface: #3d2e38;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2e8ec;
+  --color-surface-container: #e0d0d8;
+  --color-surface-container-high: #cfbbc4;
+  --color-surface-container-highest: #bfa6b2;
+
+  /* Brand */
+  --color-primary: #d2416d;
+  --color-primary-dim: #bc375f;
+  --color-secondary: #7a6370;
+  --color-on-primary: #ffffff;
+
+  /* Borders & outlines */
+  --color-outline: #9a8490;
+  --color-outline-variant: #e2d2da;
+
+  /* Semantic */
+  --color-error: #c41e3a;
+  --color-on-error: #ffffff;
+
+  /* CRT glow — subtle for light mode */
+  --color-crt-glow: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  --color-crt-glow-soft: color-mix(in srgb, var(--color-primary) 8%, transparent);
+
+  /* Element Plus overrides */
+  --el-color-primary: #d2416d;
+  --el-color-primary-light-3: #dd6d8e;
+  --el-color-primary-light-5: #e894ab;
+  --el-color-primary-light-7: #f1bcc9;
+  --el-color-primary-light-8: #f6d2db;
+  --el-color-primary-light-9: #fbecef;
+  --el-color-primary-dark-2: #bc375f;
+}

@@ -1,0 +1,50 @@
+/* ─── Design tokens (Retro-Futuristic Terminal) ─── */
+:root {
+  /* Surface & containers (tonal layering, no drop shadows) */
+  --color-surface: #131314;
+  --color-on-surface: #e5e2e3;
+  --color-surface-container-lowest: #0e0e0f;
+  --color-surface-container-low: #161617;
+  --color-surface-container: #1e1f20;
+  --color-surface-container-high: #29282a;
+  --color-surface-container-highest: #353436;
+
+  /* Brand */
+  --color-primary: #6feee1;
+  --color-primary-dim: #5adace;
+  --color-secondary: #bcc7de;
+  --color-on-primary: #0e0e0f;
+
+  /* Borders & outlines */
+  --color-outline: #869491;
+  --color-outline-variant: #3c4947;
+
+  /* Semantic */
+  --color-error: #ffb4ab;
+  --color-on-error: #440006;
+
+  /* CRT / luminescence */
+  --color-crt-glow: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  --color-crt-glow-soft: color-mix(in srgb, var(--color-primary) 28%, transparent);
+
+  /* Layout rhythm */
+  --space-unit: 4px;
+  --dot-matrix-gap: 24px;
+  --progress-height: 2px;
+  --playhead-size: 10px;
+
+  /* Motion */
+  --ease-terminal: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-pulse: 2.4s;
+  --dur-blink: 1.05s;
+  --dur-scanline: 8s;
+
+  /* Typography */
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-press-start: "Press Start 2P", monospace;
+  --font-vt323: "VT323", monospace;
+  --font-caveat: "Caveat", cursive;
+  --tracking-headline: 0.08em;
+  --tracking-label: 0.12em;
+}

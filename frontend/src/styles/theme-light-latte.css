@@ -1,0 +1,38 @@
+/* Light Theme: Latte (Warm Cream / Catppuccin inspired) */
+[data-theme="latte"] {
+  /* Surface & containers */
+  --color-surface: #eff1f5;
+  --color-on-surface: #4c4f69;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #e6e9ef;
+  --color-surface-container: #ccd0da;
+  --color-surface-container-high: #bcc0cc;
+  --color-surface-container-highest: #acb0be;
+
+  /* Brand */
+  --color-primary: #8839ef;
+  --color-primary-dim: #7832d8;
+  --color-secondary: #5c5f77;
+  --color-on-primary: #ffffff;
+
+  /* Borders & outlines */
+  --color-outline: #8c8fa1;
+  --color-outline-variant: #dce0e8;
+
+  /* Semantic */
+  --color-error: #d20f39;
+  --color-on-error: #ffffff;
+
+  /* CRT glow — subtle for light mode */
+  --color-crt-glow: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  --color-crt-glow-soft: color-mix(in srgb, var(--color-primary) 8%, transparent);
+
+  /* Element Plus overrides */
+  --el-color-primary: #8839ef;
+  --el-color-primary-light-3: #a86ff5;
+  --el-color-primary-light-5: #c09cf8;
+  --el-color-primary-light-7: #d7c4fa;
+  --el-color-primary-light-8: #e5d8fc;
+  --el-color-primary-light-9: #f4effe;
+  --el-color-primary-dark-2: #7832d8;
+}

@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rhythm-master
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/rhythm_master?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000
+    username: your_db_username
+    password: your_db_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      connection-timeout: 30000
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 200MB
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.rhythmmaster.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: YourJWTSecretKeyMustBeAtLeast256BitsLongChangeThisInProduction!!
+  expiration: 86400000  # 24 hours
+
+rhythm:
+  music-base-path: ./music
+
+ai:
+  deepseek:
+    api-key: your_deepseek_api_key
+    api-url: https://api.deepseek.com/v1/chat/completions
+    model: deepseek-chat
+
+bilibili:
+  sessdata: your_bilibili_sessdata

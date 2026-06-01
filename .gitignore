@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+frontend/dist/
+backend/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+*.env
+*.env.local
+*.env.*.local
+application.yml
+!application-example.yml
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+coverage/
+
+# Java
+*.class
+*.jar
+*.war
+
+# Music files (local test data)
+music/
+music-test/

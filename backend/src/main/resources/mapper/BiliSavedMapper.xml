@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rhythmmaster.dao.BiliSavedDao">
+
+    <resultMap id="biliSavedMap" type="com.rhythmmaster.entity.BiliSaved">
+        <id property="id" column="id"/>
+        <result property="bvid" column="bvid"/>
+        <result property="title" column="title"/>
+        <result property="author" column="author"/>
+        <result property="duration" column="duration"/>
+        <result property="pic" column="pic"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findByBvid" resultMap="biliSavedMap">
+        SELECT * FROM tb_bili_saved WHERE bvid = #{bvid}
+    </select>
+
+    <select id="findAll" resultMap="biliSavedMap">
+        SELECT * FROM tb_bili_saved ORDER BY created_at DESC LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM tb_bili_saved
+    </select>
+
+    <insert id="insert" parameterType="com.rhythmmaster.entity.BiliSaved"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tb_bili_saved (bvid, title, author, duration, pic, created_at)
+        VALUES (#{bvid}, #{title}, #{author}, #{duration}, #{pic}, NOW())
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM tb_bili_saved WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        DELETE FROM tb_bili_saved
+    </delete>
+
+</mapper>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rhythmmaster.dao.TrackDao">
+
+    <resultMap id="trackMap" type="com.rhythmmaster.entity.Track">
+        <id property="id" column="id"/>
+        <result property="trackId" column="track_id"/>
+        <result property="title" column="title"/>
+        <result property="author" column="author"/>
+        <result property="dateStr" column="date_str"/>
+        <result property="filename" column="filename"/>
+        <result property="subDir" column="sub_dir"/>
+        <result property="size" column="size"/>
+        <result property="bvid" column="bvid"/>
+        <result property="url" column="url"/>
+        <result property="duration" column="duration"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findByTrackId" resultMap="trackMap">
+        SELECT * FROM tb_track WHERE track_id = #{trackId}
+    </select>
+
+    <select id="findByBvid" resultMap="trackMap">
+        SELECT * FROM tb_track WHERE bvid = #{bvid}
+    </select>
+
+    <select id="findAll" resultMap="trackMap">
+        SELECT * FROM tb_track ORDER BY created_at DESC LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM tb_track
+    </select>
+
+    <select id="search" resultMap="trackMap">
+        SELECT * FROM tb_track
+        WHERE MATCH(title, author, filename) AGAINST(#{keyword} IN BOOLEAN MODE)
+           OR title LIKE CONCAT('%', #{keyword}, '%')
+           OR author LIKE CONCAT('%', #{keyword}, '%')
+           OR filename LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countSearch" resultType="int">
+        SELECT COUNT(*) FROM tb_track
+        WHERE MATCH(title, author, filename) AGAINST(#{keyword} IN BOOLEAN MODE)
+           OR title LIKE CONCAT('%', #{keyword}, '%')
+           OR author LIKE CONCAT('%', #{keyword}, '%')
+           OR filename LIKE CONCAT('%', #{keyword}, '%')
+    </select>
+
+    <select id="searchByAuthor" resultMap="trackMap">
+        SELECT * FROM tb_track
+        WHERE author LIKE CONCAT('%', #{author}, '%')
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <insert id="insertTrack" parameterType="com.rhythmmaster.entity.Track"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tb_track (track_id, title, author, date_str, filename, sub_dir,
+                              size, bvid, url, duration, created_at)
+        VALUES (#{trackId}, #{title}, #{author}, #{dateStr}, #{filename}, #{subDir},
+                #{size}, #{bvid}, #{url}, #{duration}, NOW())
+    </insert>
+
+    <update id="updateTrack" parameterType="com.rhythmmaster.entity.Track">
+        UPDATE tb_track
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="author != null">author = #{author},</if>
+            <if test="dateStr != null">date_str = #{dateStr},</if>
+            <if test="filename != null">filename = #{filename},</if>
+            <if test="subDir != null">sub_dir = #{subDir},</if>
+            <if test="size != null">size = #{size},</if>
+            <if test="bvid != null">bvid = #{bvid},</if>
+            <if test="url != null">url = #{url},</if>
+            <if test="duration != null">duration = #{duration},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteTrack">
+        DELETE FROM tb_track WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        DELETE FROM tb_track
+    </delete>
+
+</mapper>
