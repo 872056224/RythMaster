@@ -118,4 +118,14 @@ public class UserController {
         userService.deleteUserInfo(userId);
         return ResponseEntity.ok(ApiResponse.success("删除成功", null));
     }
+
+    /**
+     * Reset user password to default "12345678".
+     */
+    @PutMapping("/{id}/reset-password")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<Void>> resetPassword(@PathVariable Long id) {
+        userService.resetPassword(id);
+        return ResponseEntity.ok(ApiResponse.success("密码已重置为12345678", null));
+    }
 }

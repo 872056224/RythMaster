@@ -2,6 +2,7 @@ package com.rhythmmaster.service.impl;
 
 import com.rhythmmaster.dao.UserDao;
 import com.rhythmmaster.entity.User;
+import com.rhythmmaster.entity.UserInfo;
 import com.rhythmmaster.entity.dto.LoginRequest;
 import com.rhythmmaster.entity.dto.ChangePasswordRequest;
 import com.rhythmmaster.entity.dto.PasswordResetRequest;
@@ -82,6 +83,15 @@ public class AuthServiceImpl implements AuthService {
 
         userDao.insertUser(user);
         log.info("User registered: {}", user.getUsername());
+
+        // Also create a tb_user_info record for sync
+        com.rhythmmaster.entity.UserInfo userInfo = new com.rhythmmaster.entity.UserInfo();
+        userInfo.setUserId(user.getId());
+        userInfo.setName(request.getUsername()); // default name = username
+        userInfo.setStatus("active");
+        userDao.insertUserInfo(userInfo);
+        log.info("UserInfo created for userId={}", user.getId());
+
         return user;
     }
 
@@ -167,12 +177,24 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
+    public UserInfo updateProfileInfo(Long userId, UserInfo profileInfo) {
+        UserInfo existing = userDao.findUserInfoByUserId(userId);
+        if (existing == null) {
+            throw new BusinessException(404, "用户信息不存在");
+        }
+        profileInfo.setUserId(userId);
+        userDao.updateUserInfo(profileInfo);
+        log.info("Profile info updated for userId={}", userId);
+        return userDao.findUserInfoByUserId(userId);
+    }
+
+    @Override
     public User getCurrentUser(Long userId) {
         User user = userDao.findById(userId);
         if (user == null) {
             throw new BusinessException(404, "用户不存在");
         }
-        // Clear password for security
         user.setPassword(null);
         return user;
     }

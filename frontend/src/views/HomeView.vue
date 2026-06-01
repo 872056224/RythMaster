@@ -23,6 +23,7 @@
           >
             <ModeSwitch />
             <ThemeSwitch />
+            <router-link v-if="authStore.isAdmin" to="/user-management" class="home-view__users-btn">USERS</router-link>
             <UserMenu />
           </div>
         </div>
@@ -60,6 +61,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { usePlayerStore } from '@/stores/player'
+import { useAuthStore } from '@/stores/auth'
 import Logo from '@/components/atoms/Logo.vue'
 import ModeSwitch from '@/components/atoms/ModeSwitch.vue'
 import ThemeSwitch from '@/components/atoms/ThemeSwitch.vue'
@@ -67,6 +69,7 @@ import UserMenu from '@/components/molecules/UserMenu.vue'
 import { Player, Playlist, ClockPanel, AgentChat, DanmakuOverlay, StatusBar } from '@/components/organisms'
 
 const playerStore = usePlayerStore()
+const authStore = useAuthStore()
 const audioEl = ref(null)
 const menuOpen = ref(false)
 
@@ -337,6 +340,28 @@ onUnmounted(() => {
     min-height: 320px;
     max-height: 50vh;
   }
+}
+
+.home-view__users-btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2px;
+  border: 1px solid var(--color-primary);
+  padding: 4px 12px;
+  background: transparent;
+  font-family: var(--font-headline);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.home-view__users-btn:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .hidden {

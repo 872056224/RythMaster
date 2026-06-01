@@ -1,6 +1,7 @@
 package com.rhythmmaster.controller;
 
 import com.rhythmmaster.entity.User;
+import com.rhythmmaster.entity.UserInfo;
 import com.rhythmmaster.entity.dto.*;
 import com.rhythmmaster.security.JwtTokenProvider;
 import com.rhythmmaster.service.AuthService;
@@ -70,6 +71,24 @@ public class AuthController {
             return ResponseEntity.ok(ApiResponse.error(401, "Token无效或已过期"));
         }
         User updated = authService.updateProfile(userId, profileData);
+        return ResponseEntity.ok(ApiResponse.success("资料更新成功", updated));
+    }
+
+    @PutMapping("/profile-info")
+    public ResponseEntity<ApiResponse<UserInfo>> updateProfileInfo(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @RequestBody UserInfo profileInfo) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.ok(ApiResponse.error(401, "未登录或Token已过期"));
+        }
+        Long userId;
+        try {
+            String token = authHeader.replace("Bearer ", "");
+            userId = jwtTokenProvider.getUserIdFromToken(token);
+        } catch (Exception e) {
+            return ResponseEntity.ok(ApiResponse.error(401, "Token无效或已过期"));
+        }
+        UserInfo updated = authService.updateProfileInfo(userId, profileInfo);
         return ResponseEntity.ok(ApiResponse.success("资料更新成功", updated));
     }
 

@@ -22,35 +22,93 @@
         </div>
       </div>
 
+      <!-- Horizontally scrollable table area -->
       <div class="user-manage__table-wrap">
-        <el-table
-          :data="filteredUsers"
-          style="width: 100%"
-          :border="true"
-          stripe
-          size="default"
-          v-loading="loading"
-        >
-          <el-table-column type="index" label="#" width="50" />
-          <el-table-column prop="username" label="USERNAME" min-width="120">
-            <template #default="{ row }">
-              <span class="user-manage__username">{{ row.username }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column prop="email" label="EMAIL" min-width="180" />
-          <el-table-column prop="role" label="ROLE" width="100">
-            <template #default="{ row }">
-              <span :class="['user-manage__role', `user-manage__role--${row.role}`]">
-                {{ row.role?.toUpperCase() || 'USER' }}
-              </span>
-            </template>
-          </el-table-column>
-          <el-table-column prop="createdAt" label="CREATED" width="140">
-            <template #default="{ row }">
-              {{ formatDate(row.createdAt) }}
-            </template>
-          </el-table-column>
-        </el-table>
+        <div class="user-manage__table-scroll" v-loading="loading">
+          <table class="user-manage__table">
+            <thead>
+              <tr>
+                <th class="user-manage__th user-manage__th--num">#</th>
+                <th class="user-manage__th">USERNAME</th>
+                <th class="user-manage__th">NAME</th>
+                <th class="user-manage__th">EMAIL</th>
+                <th class="user-manage__th">PHONE</th>
+                <th class="user-manage__th">GENDER</th>
+                <th class="user-manage__th">AGE</th>
+                <th class="user-manage__th">ADDRESS</th>
+                <th class="user-manage__th">ROLE</th>
+                <th class="user-manage__th">STATUS</th>
+                <th class="user-manage__th user-manage__th--act">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(row, idx) in filteredUsers" :key="row.id" class="user-manage__row">
+                <td class="user-manage__td user-manage__td--num">{{ (currentPage - 1) * pageSize + idx + 1 }}</td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id" class="user-manage__username">{{ row.username }}</span>
+                  <input v-else v-model="editForm.username" class="user-manage__edit-input" />
+                </td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id">{{ row.name || '--' }}</span>
+                  <input v-else v-model="editForm.name" class="user-manage__edit-input" />
+                </td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id" class="user-manage__email">{{ row.email }}</span>
+                  <input v-else v-model="editForm.email" class="user-manage__edit-input" />
+                </td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id">{{ row.phone || '--' }}</span>
+                  <input v-else v-model="editForm.phone" class="user-manage__edit-input" />
+                </td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id">{{ row.gender || '--' }}</span>
+                  <select v-else v-model="editForm.gender" class="user-manage__edit-select">
+                    <option value="">--</option>
+                    <option value="male">male</option>
+                    <option value="female">female</option>
+                    <option value="other">other</option>
+                  </select>
+                </td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id">{{ row.age || '--' }}</span>
+                  <input v-else v-model.number="editForm.age" type="number" class="user-manage__edit-input user-manage__edit-input--sm" />
+                </td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id">{{ row.address || '--' }}</span>
+                  <input v-else v-model="editForm.address" class="user-manage__edit-input" />
+                </td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id" :class="['user-manage__role', `user-manage__role--${row.role}`]">
+                    {{ row.role?.toUpperCase() || 'USER' }}
+                  </span>
+                  <select v-else v-model="editForm.role" class="user-manage__edit-select">
+                    <option value="user">USER</option>
+                    <option value="admin">ADMIN</option>
+                  </select>
+                </td>
+                <td class="user-manage__td">
+                  <span v-if="editingId !== row.id" :class="['user-manage__status', `user-manage__status--${row.status}`]">
+                    {{ row.status === 1 ? 'ACTIVE' : 'BANNED' }}
+                  </span>
+                  <select v-else v-model="editForm.status" class="user-manage__edit-select">
+                    <option :value="1">ACTIVE</option>
+                    <option :value="0">BANNED</option>
+                  </select>
+                </td>
+                <td class="user-manage__td user-manage__td--act">
+                  <template v-if="editingId === row.id">
+                    <button class="user-manage__action-btn user-manage__action-btn--save" @click="handleSave(row)">SAVE</button>
+                    <button class="user-manage__action-btn user-manage__action-btn--cancel" @click="cancelEdit">CANCEL</button>
+                  </template>
+                  <template v-else>
+                    <button class="user-manage__action-btn" @click="startEdit(row)">EDIT</button>
+                    <button class="user-manage__action-btn user-manage__action-btn--reset" @click="handleReset(row)">RESET</button>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="user-manage__pagination">
@@ -70,8 +128,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import { getUsersApi } from '@/api/user'
+import { ref, computed, onMounted, reactive } from 'vue'
+import { getUsersApi, updateUserApi, updateUserInfoApi, resetPasswordApi } from '@/api/user'
 import Label from '@/components/atoms/Label.vue'
 import { ElMessage } from 'element-plus'
 
@@ -81,12 +139,17 @@ const total = ref(0)
 const currentPage = ref(1)
 const pageSize = ref(10)
 const searchQuery = ref('')
+const editingId = ref(null)
+const editForm = reactive({
+  username: '', email: '', name: '', phone: '',
+  gender: '', age: null, address: '', role: '', status: 1,
+})
 
 const filteredUsers = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
   if (!q) return users.value
   return users.value.filter((u) => {
-    const hay = `${u.username} ${u.email}`.toLowerCase()
+    const hay = `${u.username} ${u.email} ${u.name || ''} ${u.phone || ''} ${u.address || ''}`.toLowerCase()
     return hay.includes(q)
   })
 })
@@ -104,13 +167,65 @@ async function fetchUsers() {
   loading.value = true
   try {
     const { data } = await getUsersApi({ page: currentPage.value, pageSize: pageSize.value })
-    users.value = data.users || data.data || []
+    users.value = data.records || data.users || data.data || []
     total.value = data.total || 0
   } catch (error) {
     const msg = error.response?.data?.message || 'Failed to fetch users'
     ElMessage.error(msg)
   } finally {
     loading.value = false
+  }
+}
+
+function startEdit(row) {
+  editingId.value = row.id
+  editForm.username = row.username
+  editForm.email = row.email
+  editForm.name = row.name || ''
+  editForm.phone = row.phone || ''
+  editForm.gender = row.gender || ''
+  editForm.age = row.age || null
+  editForm.address = row.address || ''
+  editForm.role = row.role || 'user'
+  editForm.status = row.status ?? 1
+}
+
+function cancelEdit() {
+  editingId.value = null
+}
+
+async function handleSave(row) {
+  try {
+    // Update tb_user fields
+    await updateUserApi(row.id, {
+      username: editForm.username,
+      email: editForm.email,
+      role: editForm.role,
+      status: editForm.status,
+    })
+    // Update tb_user_info fields
+    await updateUserInfoApi(row.id, {
+      name: editForm.name,
+      phone: editForm.phone,
+      gender: editForm.gender,
+      age: editForm.age,
+      address: editForm.address,
+    })
+    ElMessage.success('更新成功')
+    editingId.value = null
+    await fetchUsers()
+  } catch (e) {
+    const msg = e.response?.data?.message || '更新失败'
+    ElMessage.error(msg)
+  }
+}
+
+async function handleReset(row) {
+  try {
+    await resetPasswordApi(row.id)
+    ElMessage.success(`密码已重置为12345678 (${row.username})`)
+  } catch (e) {
+    ElMessage.error('重置失败')
   }
 }
 
@@ -131,7 +246,7 @@ onMounted(fetchUsers)
 <style scoped>
 .user-manage {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 16px;
   min-height: 100%;
@@ -145,7 +260,7 @@ onMounted(fetchUsers)
 
 .user-manage__inner {
   width: 100%;
-  max-width: 960px;
+  max-width: 1200px;
   border-radius: 4px;
   border: 1px solid var(--color-outline-variant);
   overflow: hidden;
@@ -209,14 +324,80 @@ onMounted(fetchUsers)
   border-color: var(--color-outline);
 }
 
+/* Horizontally scrollable table */
 .user-manage__table-wrap {
   padding: 0;
+}
+
+.user-manage__table-scroll {
+  overflow-x: auto;
+  min-height: 200px;
+}
+
+.user-manage__table {
+  width: 100%;
+  min-width: 1100px; /* forces horizontal scroll on small screens */
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.user-manage__table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.user-manage__th {
+  padding: 10px 8px;
+  font-family: var(--font-headline);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-outline);
+  border-bottom: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container);
+  white-space: nowrap;
+}
+
+.user-manage__th--num { width: 40px; text-align: center; }
+.user-manage__th--act { width: 140px; }
+
+.user-manage__row {
+  transition: background-color 0.15s;
+}
+
+.user-manage__row:hover {
+  background-color: color-mix(in srgb, var(--color-surface-container-high) 55%, transparent);
+}
+
+.user-manage__td {
+  padding: 8px;
+  border-bottom: 1px solid var(--color-outline-variant);
+  font-family: var(--font-body);
+  color: var(--color-on-surface);
+  white-space: nowrap;
+}
+
+.user-manage__td--num {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-outline);
+}
+
+.user-manage__td--act {
+  white-space: nowrap;
 }
 
 .user-manage__username {
   font-family: var(--font-headline);
   font-weight: 600;
   letter-spacing: 0.06em;
+}
+
+.user-manage__email {
+  opacity: 0.85;
 }
 
 .user-manage__role {
@@ -239,6 +420,108 @@ onMounted(fetchUsers)
   color: var(--color-outline);
   background-color: var(--color-surface-container);
   border: 1px solid var(--color-outline-variant);
+}
+
+.user-manage__status {
+  font-family: var(--font-headline);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  padding: 2px 8px;
+}
+
+.user-manage__status--1 {
+  color: #4caf50;
+  background-color: color-mix(in srgb, #4caf50 10%, transparent);
+  border: 1px solid #4caf50;
+}
+
+.user-manage__status--0 {
+  color: var(--color-error);
+  background-color: color-mix(in srgb, var(--color-error) 10%, transparent);
+  border: 1px solid var(--color-error);
+}
+
+/* Inline edit inputs */
+.user-manage__edit-input {
+  width: 100%;
+  min-width: 80px;
+  border-radius: 2px;
+  border: 1px solid var(--color-primary);
+  padding: 4px 8px;
+  background-color: var(--color-surface-container-lowest);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-on-surface);
+  outline: none;
+}
+
+.user-manage__edit-input--sm {
+  min-width: 50px;
+  width: 60px;
+}
+
+.user-manage__edit-select {
+  width: 100%;
+  min-width: 80px;
+  border-radius: 2px;
+  border: 1px solid var(--color-primary);
+  padding: 4px 8px;
+  background-color: var(--color-surface-container-lowest);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-on-surface);
+  outline: none;
+}
+
+/* Action buttons */
+.user-manage__action-btn {
+  border-radius: 2px;
+  border: 1px solid var(--color-outline-variant);
+  padding: 3px 10px;
+  background: transparent;
+  font-family: var(--font-headline);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-outline);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  margin-right: 4px;
+}
+
+.user-manage__action-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.user-manage__action-btn--save {
+  border-color: #4caf50;
+  color: #4caf50;
+}
+
+.user-manage__action-btn--save:hover {
+  background-color: color-mix(in srgb, #4caf50 10%, transparent);
+}
+
+.user-manage__action-btn--cancel {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.user-manage__action-btn--cancel:hover {
+  background-color: color-mix(in srgb, var(--color-error) 10%, transparent);
+}
+
+.user-manage__action-btn--reset {
+  border-color: #ff9800;
+  color: #ff9800;
+}
+
+.user-manage__action-btn--reset:hover {
+  background-color: color-mix(in srgb, #ff9800 10%, transparent);
 }
 
 .user-manage__pagination {

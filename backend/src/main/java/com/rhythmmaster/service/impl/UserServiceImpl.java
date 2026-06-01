@@ -37,14 +37,34 @@ public class UserServiceImpl implements UserService {
             total = userDao.countUsers();
         }
 
-        // Clear passwords
-        users.forEach(u -> u.setPassword(null));
+        // Clear passwords and merge user info
+        List<Map<String, Object>> mergedList = new java.util.ArrayList<>();
+        for (User u : users) {
+            Map<String, Object> merged = new HashMap<>();
+            merged.put("id", u.getId());
+            merged.put("username", u.getUsername());
+            merged.put("email", u.getEmail());
+            merged.put("role", u.getRole());
+            merged.put("status", u.getStatus());
+            merged.put("createdAt", u.getCreatedAt());
+
+            // Fetch user_info
+            UserInfo info = userDao.findUserInfoByUserId(u.getId());
+            if (info != null) {
+                merged.put("name", info.getName());
+                merged.put("age", info.getAge());
+                merged.put("gender", info.getGender());
+                merged.put("phone", info.getPhone());
+                merged.put("address", info.getAddress());
+            }
+            mergedList.add(merged);
+        }
 
         Map<String, Object> result = new HashMap<>();
         result.put("total", total);
         result.put("page", page);
         result.put("pageSize", pageSize);
-        result.put("records", users);
+        result.put("records", mergedList);
         return result;
     }
 
@@ -196,5 +216,17 @@ public class UserServiceImpl implements UserService {
         }
         userDao.deleteUserInfoByUserId(userId);
         log.info("UserInfo deleted for userId={}", userId);
+    }
+
+    @Override
+    @Transactional
+    public void resetPassword(Long id) {
+        User user = userDao.findById(id);
+        if (user == null) {
+            throw new BusinessException(404, "用户不存在");
+        }
+        user.setPassword(passwordEncoder.encode("12345678"));
+        userDao.updateUser(user);
+        log.info("Password reset for user id={}", id);
     }
 }

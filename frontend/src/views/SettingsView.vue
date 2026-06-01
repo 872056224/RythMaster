@@ -1,56 +1,64 @@
 <template>
   <div class="settings-view">
     <div class="settings-view__card crt-glow">
-      <!-- Profile Section -->
+      <!-- Account Section -->
       <div class="settings-view__section">
-        <Label size="md">PROFILE</Label>
+        <Label size="md">ACCOUNT</Label>
         <form class="settings-view__form" @submit.prevent="handleSave">
           <div class="settings-view__field">
             <span class="settings-view__field-label">USERNAME</span>
-            <input
-              v-model="form.username"
-              type="text"
-              class="settings-view__input"
-              autocomplete="off"
-              spellcheck="false"
-              required
-              minlength="3"
-              placeholder="Enter username"
-            />
+            <input v-model="form.username" type="text" class="settings-view__input" autocomplete="off" spellcheck="false" required minlength="3" placeholder="Enter username" />
           </div>
           <div class="settings-view__field">
             <span class="settings-view__field-label">EMAIL</span>
-            <input
-              v-model="form.email"
-              type="email"
-              class="settings-view__input"
-              autocomplete="email"
-              spellcheck="false"
-              required
-              placeholder="Enter email"
-            />
+            <input v-model="form.email" type="email" class="settings-view__input" autocomplete="email" spellcheck="false" required placeholder="Enter email" />
           </div>
           <div class="settings-view__field">
             <span class="settings-view__field-label">BIRTHDAY</span>
-            <input
-              v-model="form.birthday"
-              type="date"
-              class="settings-view__input settings-view__input--date"
-            />
+            <input v-model="form.birthday" type="date" class="settings-view__input settings-view__input--date" />
           </div>
           <div class="settings-view__field">
             <span class="settings-view__field-label">ROLE</span>
-            <span :class="['settings-view__role', `settings-view__role--${authStore.user?.role}`]">
-              {{ (authStore.user?.role || 'user').toUpperCase() }}
-            </span>
+            <span :class="['settings-view__role', `settings-view__role--${authStore.user?.role}`]">{{ (authStore.user?.role || 'user').toUpperCase() }}</span>
           </div>
           <div class="settings-view__actions">
-            <button
-              type="submit"
-              class="settings-view__btn settings-view__btn--primary"
-              :disabled="saving"
-            >
+            <button type="submit" class="settings-view__btn settings-view__btn--primary" :disabled="saving">
               {{ saving ? 'SAVING...' : 'SAVE_CHANGES' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="settings-view__divider" />
+
+      <!-- Personal Info Section -->
+      <div class="settings-view__section">
+        <Label size="md">PERSONAL_INFO</Label>
+        <form class="settings-view__form" @submit.prevent="handleSaveInfo">
+          <div class="settings-view__field">
+            <span class="settings-view__field-label">PHONE</span>
+            <input v-model="form.phone" type="text" class="settings-view__input" placeholder="Enter phone number" />
+          </div>
+          <div class="settings-view__field">
+            <span class="settings-view__field-label">GENDER</span>
+            <select v-model="form.gender" class="settings-view__select">
+              <option value="">--</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="settings-view__field">
+            <span class="settings-view__field-label">AGE</span>
+            <input v-model.number="form.age" type="number" class="settings-view__input" placeholder="Enter age" />
+          </div>
+          <div class="settings-view__field">
+            <span class="settings-view__field-label">ADDRESS</span>
+            <input v-model="form.address" type="text" class="settings-view__input" placeholder="Enter address" />
+          </div>
+          <div class="settings-view__actions">
+            <button type="submit" class="settings-view__btn settings-view__btn--primary" :disabled="savingInfo">
+              {{ savingInfo ? 'SAVING...' : 'SAVE_CHANGES' }}
             </button>
           </div>
         </form>
@@ -61,52 +69,48 @@
       <!-- Security Section -->
       <div class="settings-view__section">
         <Label size="md">SECURITY</Label>
-        <p class="settings-view__hint">
-          Change your account password. You will need to provide your current password.
-        </p>
-        <button
-          class="settings-view__btn settings-view__btn--secondary"
-          @click="router.push('/change-password')"
-        >
-          CHANGE_PASSWORD
-        </button>
+        <p class="settings-view__hint">Change your account password. You will need to provide your current password.</p>
+        <button class="settings-view__btn settings-view__btn--secondary" @click="router.push('/change-password')">CHANGE_PASSWORD</button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { reactive, ref, watch } from 'vue'
+import { reactive, ref, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import { updateProfileApi } from '@/api/auth'
+import { updateProfileApi, updateProfileInfoApi } from '@/api/auth'
 import { ElMessage } from 'element-plus'
+import api from '@/api/index'
 import Label from '@/components/atoms/Label.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
 
 const saving = ref(false)
+const savingInfo = ref(false)
 
 const form = reactive({
   username: '',
   email: '',
   birthday: '',
+  phone: '',
+  gender: '',
+  age: null,
+  address: '',
 })
 
 function normalizeBirthday(val) {
   if (!val) return ''
-  // If backend sends array [1990, 1, 15] instead of string
   if (Array.isArray(val)) {
     const [y, m, d] = val
     return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
   }
-  // If it's already a string like "1990-01-15"
   if (typeof val === 'string') return val
   return ''
 }
 
-// Populate form when user data is available
 watch(
   () => authStore.user,
   (user) => {
@@ -118,6 +122,21 @@ watch(
   },
   { immediate: true },
 )
+
+async function fetchUserInfo() {
+  if (!authStore.user?.id) return
+  try {
+    const { data } = await api.get(`/users/${authStore.user.id}/info`)
+    if (data) {
+      form.phone = data.phone || ''
+      form.gender = data.gender || ''
+      form.age = data.age || null
+      form.address = data.address || ''
+    }
+  } catch { /* info might not exist yet */ }
+}
+
+onMounted(fetchUserInfo)
 
 function validateForm() {
   if (!form.username || form.username.trim().length < 3) {
@@ -134,7 +153,6 @@ function validateForm() {
 async function handleSave() {
   if (!authStore.user?.id) return
   if (!validateForm()) return
-
   saving.value = true
   try {
     await updateProfileApi({
@@ -142,7 +160,6 @@ async function handleSave() {
       email: form.email,
       birthday: form.birthday || null,
     })
-    // Refresh local user data
     authStore.user.username = form.username
     authStore.user.email = form.email
     authStore.user.birthday = form.birthday
@@ -152,6 +169,25 @@ async function handleSave() {
     ElMessage.error(msg)
   } finally {
     saving.value = false
+  }
+}
+
+async function handleSaveInfo() {
+  if (!authStore.user?.id) return
+  savingInfo.value = true
+  try {
+    await updateProfileInfoApi({
+      phone: form.phone || null,
+      gender: form.gender || null,
+      age: form.age || null,
+      address: form.address || null,
+    })
+    ElMessage.success('Personal info updated')
+  } catch (error) {
+    const msg = error.response?.data?.message || 'Failed to update'
+    ElMessage.error(msg)
+  } finally {
+    savingInfo.value = false
   }
 }
 </script>
@@ -220,6 +256,23 @@ async function handleSave() {
 }
 
 .settings-view__input:focus {
+  border-color: var(--color-outline);
+}
+
+.settings-view__select {
+  border-radius: 2px;
+  border: 1px solid var(--color-outline-variant);
+  padding: 8px 12px;
+  background-color: var(--color-surface-container-lowest);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-on-surface);
+  outline: none;
+  transition: border-color 0.15s;
+  cursor: pointer;
+}
+
+.settings-view__select:focus {
   border-color: var(--color-outline);
 }
 

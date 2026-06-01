@@ -23,3 +23,7 @@ export function changePasswordApi(data) {
 export function updateProfileApi(data) {
   return api.put('/auth/profile', data)
 }
+
+export function updateProfileInfoApi(data) {
+  return api.put('/auth/profile-info', data)
+}

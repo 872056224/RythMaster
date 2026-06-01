@@ -15,4 +15,5 @@ public interface UserService {
     UserInfo createUserInfo(UserInfo userInfo);
     UserInfo updateUserInfo(Long userId, UserInfo userInfo);
     void deleteUserInfo(Long userId);
+    void resetPassword(Long id);
 }

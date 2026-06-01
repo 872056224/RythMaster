@@ -12,7 +12,8 @@
         <el-input
           v-model="form.username"
           placeholder="Enter your username"
-          autocomplete="username"
+          autocomplete="off"
+          name="login-username"
         />
       </el-form-item>
       <el-form-item label="Password" prop="password">
@@ -21,7 +22,8 @@
           type="password"
           placeholder="Enter your password"
           show-password
-          autocomplete="current-password"
+          autocomplete="off"
+          name="login-password"
         />
       </el-form-item>
       <el-form-item>
